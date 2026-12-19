@@ -101,7 +101,7 @@ function Hero({ ready }) {
           {/* name + tagline */}
           <motion.div className="hero-text" style={{ y: textY }}>
             <motion.div className="hello" initial={{ opacity: 0, x: -30 }} animate={ready ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.7 }}>Hello, I&apos;m <b>👋</b></motion.div>
+              transition={{ duration: 0.8, delay: 0.7 }}>Hello, I&apos;m</motion.div>
             <h1 className="hero-name">
               {[profile.first, profile.last].map((l, i) => (
                 <span className="mask" key={l}>
