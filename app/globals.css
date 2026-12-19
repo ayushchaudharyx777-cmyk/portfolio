@@ -33,8 +33,8 @@ a { color: inherit; text-decoration: none; }
 .hero-stack { position: relative; }
 .hero { position: sticky; top: 0; height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 70% 60%, #1c0404 0%, var(--bg) 60%); }
 .hero-inner { position: absolute; inset: 0; transform-origin: 50% 30%; }
-.big-word { position: absolute; top: 50%; left: 0; transform: translateY(-58%); display: flex; white-space: nowrap; pointer-events: none; }
-.big-track { display: flex; animation: marquee 26s linear infinite; }
+.big-word { position: absolute; top: 9vh; left: 2vw; display: flex; white-space: nowrap; pointer-events: none; }
+.big-track { display: flex; animation: marquee 70s linear infinite; }
 .big-word span.w { font-family: var(--display); font-size: clamp(180px, 34vw, 560px); line-height: .82; letter-spacing: -.01em; padding-right: .12em;
   background: linear-gradient(180deg, var(--red2) 0%, var(--red) 55%, #7a0300 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .big-word .ch { display: inline-block; }
@@ -42,7 +42,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero-photo { position: absolute; bottom: 0; right: 9vw; height: 94vh; aspect-ratio: 730 / 1160; z-index: 2; }
 .hero-photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; display: block;
-  filter: drop-shadow(0 0 38px rgba(225,6,0,.35)) drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+  filter: drop-shadow(0 0 30px rgba(225,6,0,.22)) drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
 .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 26vh; background: linear-gradient(transparent, var(--bg)); z-index: 3; }
 
 .hero-text { position: absolute; left: 5vw; bottom: 13vh; z-index: 4; max-width: 560px; }
