@@ -39,20 +39,8 @@ function Buddy() {
   return (
     <>
       <motion.div className="cursor-dot" style={{ x, y }} />
-      <motion.div className="buddy" style={{ x: bx, y: by, rotate: tilt, translateX: 18, translateY: 18 }}>
-        <svg viewBox="0 0 64 64" width="64" height="64">
-          <ellipse cx="32" cy="60" rx="14" ry="3" fill="rgba(0,0,0,.35)" />
-          <rect x="18" y="40" width="28" height="18" rx="9" fill="#e10600" />
-          <circle cx="32" cy="28" r="16" fill="#f1c7a3" />
-          <path d="M16 27c0-11 7-17 16-17s17 6 17 16c-4-5-9-7-14-7-3 3-8 5-13 5-2 0-4 1-6 3z" fill="#141414" />
-          <circle cx="26.5" cy="30" r="2.4" fill="#141414" />
-          <circle cx="37.5" cy="30" r="2.4" fill="#141414" />
-          <circle cx="27.2" cy="29.2" r=".8" fill="#fff" />
-          <circle cx="38.2" cy="29.2" r=".8" fill="#fff" />
-          <ellipse cx="23" cy="35" rx="2.6" ry="1.5" fill="#ff8a7a" opacity=".7" />
-          <ellipse cx="41" cy="35" rx="2.6" ry="1.5" fill="#ff8a7a" opacity=".7" />
-          <path d="M29 36.5q3 2.5 6 0" stroke="#141414" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-        </svg>
+      <motion.div className="buddy" style={{ x: bx, y: by, rotate: tilt, translateX: 16, translateY: 12 }}>
+        <img src="/chibi.svg" alt="" width="54" height="76" draggable="false" />
       </motion.div>
     </>
   );
@@ -74,21 +62,23 @@ function Hero({ ready }) {
   return (
       <section className="hero" id="home">
         <motion.div className="hero-inner" style={{ scale, opacity: dim }}>
-          {/* big moving word behind the photo */}
+          {/* big PORTFOLIO word behind the photo, full width like the reference */}
           <motion.div className="big-word" style={{ y: wordY }}>
-            <div className="big-track">
-              {[0, 1].map((k) => (
-                <span className="w" key={k}>
-                  {word.split("").map((c, i) => (
-                    <motion.span className="ch" key={i}
-                      initial={{ y: "110%" }} animate={ready ? { y: "0%" } : {}}
-                      transition={{ duration: 1, ease, delay: 0.05 * i }}>{c}</motion.span>
-                  ))}
-                  &nbsp;
-                </span>
-              ))}
-            </div>
+            <motion.svg viewBox="0 0 1000 285" preserveAspectRatio="xMidYMid meet" width="100%"
+              initial={{ clipPath: "inset(100% 0 0 0)", y: 60 }} animate={ready ? { clipPath: "inset(0% 0 0 0)", y: 0 } : {}}
+              transition={{ duration: 1.2, ease }}>
+              <defs>
+                <linearGradient id="wordFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#d4111e" />
+                  <stop offset="0.6" stopColor="#c50f1b" />
+                  <stop offset="1" stopColor="#5e0509" />
+                </linearGradient>
+              </defs>
+              <text x="0" y="282" textLength="1000" lengthAdjust="spacingAndGlyphs"
+                fontFamily="Anton, Impact, sans-serif" fontSize="352" fill="url(#wordFill)">PORTFOLIO</text>
+            </motion.svg>
           </motion.div>
+          <div className="hero-shadow" />
 
           {/* photo */}
           <motion.div className="hero-photo" style={{ y: photoY }}
@@ -160,6 +150,7 @@ function About() {
             <div className="stat"><b>10+</b><span>hackathons & challenges</span></div>
             <div className="stat"><b>#10</b><span>of 675, first solo hack</span></div>
             <div className="stat"><b>7</b><span>shipped projects</span></div>
+            <div className="stat"><b>2029</b><span>graduating</span></div>
           </div>
         </Reveal>
         <div>

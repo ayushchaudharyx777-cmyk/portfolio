@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 170" width="120" height="170">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9b48c"/>
+      <stop offset="1" stop-color="#cf9068"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b31"/>
+      <stop offset="1" stop-color="#141417"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3427"/>
+      <stop offset="1" stop-color="#1d1410"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3f47"/>
+      <stop offset="1" stop-color="#0b0c0e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="60" cy="163" rx="30" ry="5" fill="#000" opacity=".45"/>
+
+  <!-- legs (black jeans) -->
+  <path d="M44 128 h14 v28 q0 3 -3 3 h-9 q-3 0 -3 -3z" fill="#1a1a1e"/>
+  <path d="M62 128 h14 v28 q0 3 -3 3 h-9 q-3 0 -3 -3z" fill="#16161a"/>
+  <!-- shoes -->
+  <path d="M40 156 q0 -4 5 -4 h11 q4 0 4 4 v3 h-20z" fill="#f2f2f2"/>
+  <path d="M60 156 q0 -4 4 -4 h11 q5 0 5 4 v3 h-20z" fill="#e6e6e6"/>
+  <rect x="40" y="158" width="20" height="2.5" rx="1" fill="#c9c9c9"/>
+  <rect x="60" y="158" width="20" height="2.5" rx="1" fill="#bdbdbd"/>
+
+  <!-- hoodie body -->
+  <path d="M34 92 q2 -14 26 -14 q24 0 26 14 l3 36 q0 5 -5 5 h-48 q-5 0 -5 -5z" fill="url(#hood)"/>
+  <!-- arms, hands in pockets -->
+  <path d="M34 92 q-8 4 -8 18 l1 14 q1 4 6 4 h5 l2 -26z" fill="#222227"/>
+  <path d="M86 92 q8 4 8 18 l-1 14 q-1 4 -6 4 h-5 l-2 -26z" fill="#1b1b1f"/>
+  <!-- cuffs -->
+  <rect x="27" y="121" width="11" height="5" rx="2" fill="#2f2f35"/>
+  <rect x="82" y="121" width="11" height="5" rx="2" fill="#2a2a30"/>
+  <!-- kangaroo pocket -->
+  <path d="M43 113 q17 -4 34 0 l2 14 h-38z" fill="#1c1c20" stroke="#34343a" stroke-width="1"/>
+  <!-- small chest badge (red) -->
+  <circle cx="70" cy="96" r="3.2" fill="#d4111e"/>
+  <rect x="50" y="104" width="22" height="1.8" rx=".9" fill="#d4111e" opacity=".9"/>
+  <!-- hood around neck -->
+  <path d="M42 84 q18 14 36 0 q-2 10 -18 12 q-16 -2 -18 -12z" fill="#2e2e34"/>
+  <!-- drawstrings -->
+  <path d="M55 92 q-1 8 -2 14" stroke="#d9d9d9" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <path d="M65 92 q1 8 2 13" stroke="#d9d9d9" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <!-- red bracelet -->
+  <rect x="29" y="119" width="7" height="1.6" rx=".8" fill="#e0342b"/>
+  <!-- watch -->
+  <rect x="84" y="118.5" width="7" height="3" rx="1" fill="#55555c"/>
+
+  <!-- neck -->
+  <rect x="53" y="74" width="14" height="10" rx="4" fill="#c88a63"/>
+
+  <!-- head -->
+  <ellipse cx="36" cy="52" rx="5" ry="7" fill="#d9a07a"/>
+  <ellipse cx="84" cy="52" rx="5" ry="7" fill="#d29a74"/>
+  <path d="M36 46 q0 -26 24 -26 q24 0 24 26 v6 q0 26 -24 28 q-24 -2 -24 -28z" fill="url(#skin)"/>
+  <!-- beard: thin jawline + chin goatee + light moustache (like the photo) -->
+  <path d="M40.5 55 q1 24 19.5 26 q18.5 -2 19.5 -26 q-2.5 20 -19.5 22.5 q-17 -2.5 -19.5 -22.5z" fill="#2a1d16" opacity=".75"/>
+  <path d="M53.5 70 q6.5 2.5 13 0 q0 6.5 -3 9 q-3.5 1.5 -7 0 q-3 -2.5 -3 -9z" fill="#2a1d16" opacity=".85"/>
+  <path d="M52.5 63.2 q7.5 -3 15 0" stroke="#2a1d16" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/>
+  <!-- mouth -->
+  <path d="M54 66.2 q6 3.4 12 0" stroke="#8a3a2c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M59 55 q1 4 -1 6 q2 1 4 0" stroke="#b97752" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+  <!-- sunglasses (wayfarer) -->
+  <path d="M38 41 h44 v3 h-44z" fill="#0d0d0f"/>
+  <path d="M39 43 h18 q1 0 1 1 l-1 7 q-1 4 -5 4 h-7 q-5 0 -6 -5z" fill="url(#lens)" stroke="#0d0d0f" stroke-width="1.6"/>
+  <path d="M63 43 h18 l-1 7 q-1 5 -6 5 h-7 q-4 0 -5 -4 l-1 -7 q0 -1 2 -1z" fill="url(#lens)" stroke="#0d0d0f" stroke-width="1.6"/>
+  <path d="M57.5 45 q2.5 -2 5 0" stroke="#0d0d0f" stroke-width="1.8" fill="none"/>
+  <path d="M42 45.5 l6 0 l-7 7z" fill="#fff" opacity=".18"/>
+  <path d="M66 45.5 l6 0 l-7 7z" fill="#fff" opacity=".18"/>
+  <circle cx="40" cy="42.5" r=".8" fill="#9aa0a8"/>
+  <circle cx="80" cy="42.5" r=".8" fill="#9aa0a8"/>
+
+  <!-- hair: faded sides + big messy top -->
+  <path d="M35 47 q-1 -8 3 -13 l2 10z" fill="#2a1d16" opacity=".7"/>
+  <path d="M85 47 q1 -8 -3 -13 l-2 10z" fill="#2a1d16" opacity=".7"/>
+  <path d="M33 36 q-4 -14 8 -22 q2 -8 14 -8 q6 -5 14 -1 q10 -1 15 7 q10 5 7 18 q-2 -6 -8 -8 q2 5 -1 9 q-3 -6 -10 -7 q-2 5 -8 6 q0 -5 -4 -7 q-4 6 -12 6 q1 -4 -1 -6 q-6 3 -9 13 q-3 -3 -5 0z" fill="url(#hair)"/>
+  <path d="M46 14 q8 -4 16 0 M64 10 q8 0 13 6 M50 20 q6 -3 12 -1" stroke="#7a5a45" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M41 26 q4 -6 10 -7" stroke="#6b4c3a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>
+</svg>
