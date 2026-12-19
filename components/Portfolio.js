@@ -59,6 +59,26 @@ function Hero({ ready }) {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
   const word = "PORTFOLIO";
 
+  // Safari/iOS ignores textLength + lengthAdjust on SVG <text>, so the word overflowed and got clipped.
+  // Measure the real width once fonts load and squeeze it to exactly 1000 units with a scaleX transform.
+  const wordRef = useRef(null);
+  const [wordScale, setWordScale] = useState(1);
+  useEffect(() => {
+    let alive = true;
+    const fit = () => {
+      const el = wordRef.current;
+      if (!el || !alive) return;
+      const w = el.getBBox().width;
+      if (w > 0) setWordScale(1000 / w);
+    };
+    fit();
+    if (document.fonts) {
+      document.fonts.ready.then(fit);
+      document.fonts.addEventListener?.("loadingdone", fit);
+    }
+    return () => { alive = false; document.fonts?.removeEventListener?.("loadingdone", fit); };
+  }, []);
+
   return (
       <section className="hero" id="home">
         <motion.div className="hero-inner" style={{ scale, opacity: dim }}>
@@ -74,8 +94,8 @@ function Hero({ ready }) {
                   <stop offset="1" stopColor="#5e0509" />
                 </linearGradient>
               </defs>
-              <text x="0" y="282" textLength="1000" lengthAdjust="spacingAndGlyphs"
-                fontFamily="Anton, Impact, sans-serif" fontSize="352" fill="url(#wordFill)">PORTFOLIO</text>
+              <text ref={wordRef} x="0" y="282" transform={`scale(${wordScale} 1)`}
+                fontFamily="Anton, Impact, sans-serif" fontSize="352" fill="url(#wordFill)">{word}</text>
             </motion.svg>
           </motion.div>
           <div className="hero-shadow" />
