@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 170" width="120" height="170">
+  <style>.wave{transform-origin:36px 94px;animation:w 1.6s ease-in-out infinite}@keyframes w{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-10deg)}}</style>
   <defs>
     <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9b48c"/>
@@ -33,10 +34,13 @@
   <!-- hoodie body -->
   <path d="M34 92 q2 -14 26 -14 q24 0 26 14 l3 36 q0 5 -5 5 h-48 q-5 0 -5 -5z" fill="url(#hood)"/>
   <!-- arms, hands in pockets -->
-  <path d="M34 92 q-8 4 -8 18 l1 14 q1 4 6 4 h5 l2 -26z" fill="#222227"/>
+  <g class="wave">
+    <path d="M36 94 q-10 -4 -14 -18 l-2 -8 q-1 -4 3 -5 l4 -1 q4 -1 5 3 l3 10 q2 7 7 9z" fill="#222227"/>
+    <ellipse cx="22" cy="60" rx="6.5" ry="7.5" fill="#e2a982"/>
+    <path d="M17 56 v-6 M20.5 54.5 v-7 M24 55 v-6 M27 57 l2.5 -4" stroke="#e2a982" stroke-width="3" stroke-linecap="round"/>
+  </g>
   <path d="M86 92 q8 4 8 18 l-1 14 q-1 4 -6 4 h-5 l-2 -26z" fill="#1b1b1f"/>
   <!-- cuffs -->
-  <rect x="27" y="121" width="11" height="5" rx="2" fill="#2f2f35"/>
   <rect x="82" y="121" width="11" height="5" rx="2" fill="#2a2a30"/>
   <!-- kangaroo pocket -->
   <path d="M43 113 q17 -4 34 0 l2 14 h-38z" fill="#1c1c20" stroke="#34343a" stroke-width="1"/>
@@ -49,7 +53,7 @@
   <path d="M55 92 q-1 8 -2 14" stroke="#d9d9d9" stroke-width="1.3" fill="none" stroke-linecap="round"/>
   <path d="M65 92 q1 8 2 13" stroke="#d9d9d9" stroke-width="1.3" fill="none" stroke-linecap="round"/>
   <!-- red bracelet -->
-  <rect x="29" y="119" width="7" height="1.6" rx=".8" fill="#e0342b"/>
+  <rect x="18" y="66" width="8" height="1.8" rx=".9" fill="#e0342b" class="wave"/>
   <!-- watch -->
   <rect x="84" y="118.5" width="7" height="3" rx="1" fill="#55555c"/>
 
@@ -60,10 +64,6 @@
   <ellipse cx="36" cy="52" rx="5" ry="7" fill="#d9a07a"/>
   <ellipse cx="84" cy="52" rx="5" ry="7" fill="#d29a74"/>
   <path d="M36 46 q0 -26 24 -26 q24 0 24 26 v6 q0 26 -24 28 q-24 -2 -24 -28z" fill="url(#skin)"/>
-  <!-- beard: thin jawline + chin goatee + light moustache (like the photo) -->
-  <path d="M40.5 55 q1 24 19.5 26 q18.5 -2 19.5 -26 q-2.5 20 -19.5 22.5 q-17 -2.5 -19.5 -22.5z" fill="#2a1d16" opacity=".75"/>
-  <path d="M53.5 70 q6.5 2.5 13 0 q0 6.5 -3 9 q-3.5 1.5 -7 0 q-3 -2.5 -3 -9z" fill="#2a1d16" opacity=".85"/>
-  <path d="M52.5 63.2 q7.5 -3 15 0" stroke="#2a1d16" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/>
   <!-- mouth -->
   <path d="M54 66.2 q6 3.4 12 0" stroke="#8a3a2c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
   <!-- nose -->
