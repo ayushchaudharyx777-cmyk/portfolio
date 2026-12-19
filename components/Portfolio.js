@@ -5,7 +5,7 @@ import {
   useMotionValue, useVelocity, useAnimationFrame, animate,
 } from "framer-motion";
 import Lenis from "lenis";
-import { profile, about, projects, journey, skills } from "./data";
+import { profile, about, projects, journey, skills, hackathons, certs } from "./data";
 
 const ease = [0.76, 0, 0.24, 1];
 
@@ -157,9 +157,9 @@ function About() {
         <Reveal>
           <p className="about-lead">Currently building <span>ML systems</span> that go from notebook to <span>production</span>.</p>
           <div className="stats">
-            <div className="stat"><b>6+</b><span>shipped projects</span></div>
-            <div className="stat"><b>100+</b><span>tests written</span></div>
-            <div className="stat"><b>2029</b><span>graduating</span></div>
+            <div className="stat"><b>10+</b><span>hackathons & challenges</span></div>
+            <div className="stat"><b>#10</b><span>of 675, first solo hack</span></div>
+            <div className="stat"><b>7</b><span>shipped projects</span></div>
           </div>
         </Reveal>
         <div>
@@ -189,7 +189,11 @@ function Card({ p, i, total, progress }) {
         </div>
         <div className="card-right">
           <div className="chips">{p.stack.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
-          <a className="card-link" href={p.link} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
+            {p.live && <a className="card-link ghost" href={p.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
+            {p.link ? <a className="card-link" href={p.link} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+              : <span className="card-link ghost">Private build</span>}
+          </div>
         </div>
       </motion.div>
     </div>
@@ -210,14 +214,41 @@ function Projects() {
   );
 }
 
+/* ---------------- hackathons ---------------- */
+function Hackathons() {
+  return (
+    <section className="panel section hacks" id="hackathons" style={{ zIndex: 6 }}>
+      <div className="kicker">03 — Competitions</div>
+      <SlideTitle>Hackathons<em>.</em></SlideTitle>
+      <div className="hack-grid">
+        {hackathons.map((h, i) => (
+          <motion.div className="hack" key={h.name}
+            initial={{ opacity: 0, y: 80, rotateX: 25 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, ease, delay: (i % 3) * 0.1 }}
+            whileHover={{ y: -8 }}>
+            <div className="hack-result"><b>{h.result}</b><span>{h.of}</span></div>
+            <h4>{h.name}</h4>
+            <div className="hack-org">{h.org}</div>
+            <p>{h.text}</p>
+          </motion.div>
+        ))}
+      </div>
+      <Reveal className="certs">
+        <div className="kicker" style={{ marginBottom: 14 }}>Certificates & programs</div>
+        {certs.map((c) => <div className="cert" key={c}><span>✦</span>{c}</div>)}
+      </Reveal>
+    </section>
+  );
+}
+
 /* ---------------- journey ---------------- */
 function Journey() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
   return (
-    <section className="panel section" id="journey" style={{ zIndex: 6 }}>
-      <div className="kicker">03 — Experience</div>
+    <section className="section" id="journey" style={{ zIndex: 6, position: "relative", background: "var(--bg)" }}>
+      <div className="kicker">04 — Experience</div>
       <SlideTitle>Journey<em>.</em></SlideTitle>
       <div className="timeline" ref={ref}>
         <div className="tl-line"><motion.div className="tl-fill" style={{ scaleY: fill }} /></div>
@@ -240,8 +271,8 @@ function Journey() {
 /* ---------------- skills ---------------- */
 function Skills() {
   return (
-    <section className="skills section" id="skills" style={{ position: "relative", zIndex: 6 }}>
-      <div className="kicker">04 — Toolbox</div>
+    <section className="skills panel section" id="skills" style={{ zIndex: 6 }}>
+      <div className="kicker">05 — Toolbox</div>
       <SlideTitle from={-20}>Skills<em>.</em></SlideTitle>
       <div style={{ marginTop: "8vh" }}>
         {skills.map((s, i) => (
@@ -321,7 +352,7 @@ export default function Portfolio() {
       <nav className="nav">
         <a href="#home" className="nav-name">Ayush Chaudhary</a>
         <div className="nav-links">
-          <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a>
+          <a href="#about">About</a><a href="#work">Work</a><a href="#hackathons">Hackathons</a><a href="#journey">Journey</a>
           <a href="#skills">Skills</a><a href="#contact">Contact</a>
         </div>
       </nav>
@@ -331,6 +362,7 @@ export default function Portfolio() {
           <About />
         </div>
         <Projects />
+        <Hackathons />
         <Journey />
         <Skills />
         <Contact />
