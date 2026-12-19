@@ -94,7 +94,7 @@ function Hero({ ready }) {
           <motion.div className="hero-photo" style={{ y: photoY }}
             initial={{ opacity: 0, y: 120, scale: 1.08 }} animate={ready ? { opacity: 1, y: 0, scale: 1 } : {}}
             transition={{ duration: 1.3, ease, delay: 0.35 }}>
-            <img src="/ayush.png" alt="Ayush Chaudhary" />
+            <img src="/ayush.webp" alt="Ayush Chaudhary" />
           </motion.div>
           <div className="hero-fade" />
 

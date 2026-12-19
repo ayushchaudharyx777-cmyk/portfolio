@@ -11,4 +11,4 @@ npm run dev
 
 ## Change content
 - Text, projects, skills: `components/data.js`
-- Photo: replace `public/ayush.png` (transparent-background PNG works best)
+- Photo: replace `public/ayush.webp` (transparent-background PNG works best)
